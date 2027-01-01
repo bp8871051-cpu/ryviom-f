@@ -56,6 +56,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ryviom.com"),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -144,6 +147,32 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} ${spaceGrotesk.variable} ${inter.variable} ${manrope.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-white text-brand-navy relative">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://ryviom.com/#organization",
+                  name: "Ryviom IT Solutions",
+                  url: "https://ryviom.com",
+                  logo: "https://ryviom.com/logo/ryviom-logo.png",
+                  description:
+                    "Ryviom IT Solutions is a premier software engineering & digital product studio specializing in bespoke web platforms, mobile applications, cloud architectures, and AI-driven automation.",
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://ryviom.com/#website",
+                  url: "https://ryviom.com",
+                  name: "Ryviom IT Solutions",
+                  publisher: { "@id": "https://ryviom.com/#organization" },
+                },
+              ],
+            }),
+          }}
+        />
         <SmoothScrollProvider>
           <ZeowlLoader />
           <Navbar />
